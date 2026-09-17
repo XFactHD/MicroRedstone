@@ -1,6 +1,7 @@
 package io.github.xfacthd.microredstone.client.screen.widgets.menu;
 
 import com.google.common.base.Preconditions;
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.xfacthd.microredstone.client.screen.widgets.SimpleTransientContainerWidget;
 import io.github.xfacthd.microredstone.client.screen.workbench.widgets.button.DropFocusAfterClick;
 import io.github.xfacthd.microredstone.client.util.ArrowKey;
@@ -17,7 +18,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -216,7 +216,7 @@ public final class ContextMenu extends SimpleTransientContainerWidget {
 
     private boolean tryOpenSubMenu() {
         if (getFocused() instanceof MenuEntryButton button && button.opensSubMenuOn(this) && openSubMenu == null) {
-            button.onPress(new MouseButtonInfo(GLFW.GLFW_MOUSE_BUTTON_1, 0));
+            button.onPress(new MouseButtonInfo(InputConstants.MOUSE_BUTTON_LEFT, 0));
             if (openSubMenu != null) {
                 MenuEntryButton first = openSubMenu.menu.entries.getFirst();
                 openSubMenu.menu.setFocused(first);

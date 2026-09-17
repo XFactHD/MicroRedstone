@@ -7,8 +7,7 @@ license="LGPL v3"
     version="${mod_version}"
     displayName="MicroRedstone"
 #    displayURL="https://www.curseforge.com/minecraft/mc-mods/microredstone"
-    logoFile="logo.png"
-    logoBlur=false
+    iconFile="icon.png"
     authors="XFactHD"
     description=''''''
 

@@ -1,5 +1,6 @@
 package io.github.xfacthd.microredstone.client.screen.workbench;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import io.github.xfacthd.microredstone.client.screen.dialog.DialogScreen;
 import io.github.xfacthd.microredstone.client.screen.widgets.menu.ContextMenu;
@@ -33,7 +34,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -167,7 +167,7 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
             } else if (contextMenu.isMouseOver(event.x(), event.y())) {
                 return contextMenu.mouseClicked(event, doubleClick);
             }
-        } else if (!hasActiveEditAction() && event.button() == GLFW.GLFW_MOUSE_BUTTON_2) {
+        } else if (!hasActiveEditAction() && event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
             ContextMenuProvider provider = getContextMenuProviderAt(event.x(), event.y());
             if (provider != null) {
                 if (contextMenu.open((int) event.x(), (int) event.y(), provider)) {
@@ -176,7 +176,7 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
                 return true;
             }
         }
-        if (!isDragging() && event.button() == GLFW.GLFW_MOUSE_BUTTON_1) {
+        if (!isDragging() && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             GuiEventListener focused = getFocused();
             if (focused != null && !focused.isMouseOver(event.x(), event.y())) {
                 setFocused(null);
@@ -221,7 +221,7 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
             dragStart = null;
             return true;
         }
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_3 && canvas.canDrag(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_MIDDLE && canvas.canDrag(event.x(), event.y())) {
             canvas.drag((float) -dragX, (float) -dragY);
             isDraggingCanvas = true;
             return true;
@@ -238,7 +238,7 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
             return true;
         }
 
-        if (isDraggingCanvas && event.button() == GLFW.GLFW_MOUSE_BUTTON_3) {
+        if (isDraggingCanvas && event.button() == InputConstants.MOUSE_BUTTON_MIDDLE) {
             isDraggingCanvas = false;
             return true;
         }
@@ -302,20 +302,20 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
             return true;
         }
         if (!hasActiveEditAction()) {
-            if (event.key() == GLFW.GLFW_KEY_W) {
+            if (event.key() == InputConstants.KEY_W) {
                 canvas.startWirePull(WireType.SINGLE);
                 return true;
             }
-            if (event.key() == GLFW.GLFW_KEY_B) {
+            if (event.key() == InputConstants.KEY_B) {
                 canvas.startWirePull(WireType.BUNDLED);
                 return true;
             }
         }
-        if (floatingNode != null && event.key() == GLFW.GLFW_KEY_R) {
+        if (floatingNode != null && event.key() == InputConstants.KEY_R) {
             floatingNode = floatingNode.rotate(Minecraft.getInstance().hasShiftDown() ? -1 : 1);
             return true;
         }
-        if (event.key() == GLFW.GLFW_KEY_DELETE) {
+        if (event.key() == InputConstants.KEY_DELETE) {
             NodePos pos = canvas.getNodePos(lastMouseX, lastMouseY);
             if (pos != null && canvas.getPartGrid().getPartNode(pos) != null) {
                 canvas.getPartGrid().removePartNode(pos);

@@ -50,7 +50,7 @@ public abstract class PlateBlock extends Block implements EntityBlock {
     }
 
     @Override
-    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction dir) {
+    protected boolean shouldRedstoneWireConnectTo(BlockState state, BlockGetter level, BlockPos pos, @Nullable Direction dir) {
         Direction facing = getFacing(state);
         if (dir != null && dir.getAxis() != facing.getAxis() && level.getBlockEntity(pos) instanceof RedstoneLevelAdapter be) {
             Direction side = dir.getOpposite(); // The given direction is from the wire's view

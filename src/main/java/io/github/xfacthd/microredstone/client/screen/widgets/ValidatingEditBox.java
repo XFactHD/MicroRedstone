@@ -23,7 +23,6 @@ public class ValidatingEditBox extends EditBox {
     public ValidatingEditBox(Font font, int x, int y, int width, int height, Validator validator, @Nullable ValidatingEditBox prevEditBox, String defaultValue) {
         super(font, x, y, width, height, prevEditBox, Component.empty());
         this.validator = validator;
-        setFilter(value -> validator.validate(value) != TriState.FALSE);
         if (prevEditBox == null) {
             setValue(defaultValue);
         }
@@ -43,6 +42,20 @@ public class ValidatingEditBox extends EditBox {
             }
         }
         wasFocusedNonEmpty |= focusedNonEmpty;
+    }
+
+    @Override
+    public void setValue(String value) {
+        if (validator.validate(value) != TriState.FALSE) {
+            super.setValue(value);
+        }
+    }
+
+    @Override
+    public void insertText(String input) {
+        if (validator.validate(input) != TriState.FALSE) {
+            super.insertText(input);
+        }
     }
 
     public String getTrimmedValue() {

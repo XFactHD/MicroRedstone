@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "microredstone:circuit_workbench"
+        "recipes": "microredstone:circuit_workbench"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

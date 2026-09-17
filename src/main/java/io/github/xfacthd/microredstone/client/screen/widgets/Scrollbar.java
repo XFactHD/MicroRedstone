@@ -1,5 +1,6 @@
 package io.github.xfacthd.microredstone.client.screen.widgets;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
@@ -9,7 +10,6 @@ import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.function.IntSupplier;
 
@@ -101,7 +101,7 @@ public final class Scrollbar implements GuiEventListener, Renderable {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (active && event.button() == GLFW.GLFW_MOUSE_BUTTON_1 && (dragging || isMouseOver(event.x(), event.y()))) {
+        if (active && event.button() == InputConstants.MOUSE_BUTTON_LEFT && (dragging || isMouseOver(event.x(), event.y()))) {
             int maxOffset = contentHeight - listHeight;
             double offset = (event.y() - y - (SCROLLER_HEIGHT / 2F)) / (barHeight - SCROLLER_HEIGHT);
             this.offset = (int) Mth.clamp(offset * maxOffset, 0, maxOffset);
@@ -113,7 +113,7 @@ public final class Scrollbar implements GuiEventListener, Renderable {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (active && dragging && event.button() == GLFW.GLFW_MOUSE_BUTTON_1) {
+        if (active && dragging && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             dragging = false;
             return true;
         }

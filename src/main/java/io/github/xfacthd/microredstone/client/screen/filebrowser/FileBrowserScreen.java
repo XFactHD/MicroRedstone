@@ -2,12 +2,12 @@ package io.github.xfacthd.microredstone.client.screen.filebrowser;
 
 import io.github.xfacthd.microredstone.client.screen.dialog.DialogScreen;
 import io.github.xfacthd.microredstone.client.screen.widgets.Scrollbar;
+import io.github.xfacthd.microredstone.client.screen.widgets.ValidatingEditBox;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -19,6 +19,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.TriState;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.UnknownNullability;
 
@@ -117,7 +118,7 @@ public final class FileBrowserScreen extends Screen {
     @UnknownNullability
     private Scrollbar scrollbar;
     @UnknownNullability
-    private EditBox fileNameEdit;
+    private ValidatingEditBox fileNameEdit;
     @UnknownNullability
     private Button execButton;
     @UnknownNullability
@@ -153,9 +154,8 @@ public final class FileBrowserScreen extends Screen {
         actionButtonUp = addRenderableWidget(new ImageButton(ACTION_BUTTON_SIZE, ACTION_BUTTON_SIZE, SPRITES_UP, this::up, Component.empty()));
         actionButtonReload = addRenderableWidget(new ImageButton(ACTION_BUTTON_SIZE, ACTION_BUTTON_SIZE, SPRITES_RELOAD, this::reload, Component.empty()));
 
-        fileNameEdit = addRenderableWidget(new EditBox(font, FILE_NAME_EDIT_WIDTH, FILE_NAME_EDIT_HEIGHT, Component.empty()));
+        fileNameEdit = addRenderableWidget(new ValidatingEditBox(font, FILE_NAME_EDIT_WIDTH, FILE_NAME_EDIT_HEIGHT, FileBrowserScreen::validateFileName, ""));
         fileNameEdit.setMaxLength(48);
-        fileNameEdit.setFilter(value -> !(value.contains("/") || value.contains("\\") || value.contains("..")));
 
         execButton = addRenderableWidget(Button.builder(type.buttonTitle, this::execute).size(EXEC_CANCEL_BUTTON_WIDTH, EXEC_CANCEL_BUTTON_HEIGHT).build());
         cancelButton = addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, this::cancel).size(EXEC_CANCEL_BUTTON_WIDTH, EXEC_CANCEL_BUTTON_HEIGHT).build());
@@ -344,6 +344,10 @@ public final class FileBrowserScreen extends Screen {
         return false;
     }
 
+    private static TriState validateFileName(String value) {
+        return TriState.from(!(value.contains("/") || value.contains("\\") || value.contains("..")));
+    }
+
     private boolean isMouseOverList(double mouseX, double mouseY) {
         int minX = leftPos + LIST_X;
         int maxX = minX + LIST_WIDTH;
@@ -415,7 +419,7 @@ public final class FileBrowserScreen extends Screen {
         }
 
         String fileName = fileNameEdit.getValue();
-        if (fileName.isEmpty()) {
+        if (fileName.isEmpty() || !fileNameEdit.isInputValid()) {
             return;
         }
 

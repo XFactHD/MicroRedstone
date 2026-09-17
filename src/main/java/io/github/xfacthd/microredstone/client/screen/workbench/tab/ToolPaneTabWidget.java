@@ -1,5 +1,6 @@
 package io.github.xfacthd.microredstone.client.screen.workbench.tab;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.xfacthd.microredstone.client.screen.widgets.ScrollableWidget;
 import io.github.xfacthd.microredstone.client.screen.workbench.CircuitWorkbenchScreen;
 import io.github.xfacthd.microredstone.client.screen.workbench.ToolPaneTab;
@@ -16,7 +17,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Arrays;
 import java.util.List;
@@ -85,7 +85,7 @@ public abstract sealed class ToolPaneTabWidget implements GuiEventListener permi
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
         ScrollableWidget scrollable = getScrollableWidget();
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_1 && scrollable != null && (scrollable.isDragging() || scrollable.isMouseOverScrollBar(event.x(), event.y()))) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && scrollable != null && (scrollable.isDragging() || scrollable.isMouseOverScrollBar(event.x(), event.y()))) {
             scrollable.dragScrollBar(event.y());
             scrollable.setDragging(true);
             return true;
@@ -96,7 +96,7 @@ public abstract sealed class ToolPaneTabWidget implements GuiEventListener permi
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
         ScrollableWidget scrollable = getScrollableWidget();
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_1 && scrollable != null && scrollable.isDragging()) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && scrollable != null && scrollable.isDragging()) {
             scrollable.setDragging(false);
             return true;
         }

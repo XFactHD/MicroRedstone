@@ -1,5 +1,6 @@
 package io.github.xfacthd.microredstone.client.screen.microchip;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import io.github.xfacthd.microredstone.client.util.ArrowKey;
 import io.github.xfacthd.microredstone.common.circuit.WireStates;
@@ -15,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Objects;
 
@@ -68,7 +68,7 @@ public final class MicrochipCircuitScreen extends AbstractContainerScreen<Microc
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_3 && canvas.canDrag(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_MIDDLE && canvas.canDrag(event.x(), event.y())) {
             canvas.drag((float) -dragX, (float) -dragY);
             setDragging(true);
             return true;
@@ -78,7 +78,7 @@ public final class MicrochipCircuitScreen extends AbstractContainerScreen<Microc
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (event.button() == GLFW.GLFW_MOUSE_BUTTON_3 && isDragging()) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_MIDDLE && isDragging()) {
             setDragging(false);
             return true;
         }

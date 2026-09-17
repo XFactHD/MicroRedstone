@@ -1,7 +1,7 @@
 package io.github.xfacthd.microredstone.client.util;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 
 public record ArrowKey(Direction dir, long startTime) {
     public enum Direction {
@@ -28,10 +28,10 @@ public record ArrowKey(Direction dir, long startTime) {
 
         public static @Nullable Direction of(int keyCode) {
             return switch (keyCode) {
-                case GLFW.GLFW_KEY_UP -> UP;
-                case GLFW.GLFW_KEY_DOWN -> DOWN;
-                case GLFW.GLFW_KEY_LEFT -> LEFT;
-                case GLFW.GLFW_KEY_RIGHT -> RIGHT;
+                case InputConstants.KEY_UP -> UP;
+                case InputConstants.KEY_DOWN -> DOWN;
+                case InputConstants.KEY_LEFT -> LEFT;
+                case InputConstants.KEY_RIGHT -> RIGHT;
                 default -> null;
             };
         }
