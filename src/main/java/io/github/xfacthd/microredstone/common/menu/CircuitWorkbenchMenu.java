@@ -36,7 +36,7 @@ public final class CircuitWorkbenchMenu extends AbstractContainerMenu {
         // Slot positions are configured by the screen
         this.circuitSlot = addSlot(new WorkbenchCircuitSlot(new SingleItemContainer(), 0, 0, 0));
         for (int idx = 0; idx < 4 * 9; idx++) {
-            addSlot(new ToggleableSlot(inventory, idx, 0, 0));
+            addSlot(new ToggleableSlot(inventory, idx, 0, 0, idx >= 9 ? Slot.Section.INVENTORY : Slot.Section.HOTBAR));
         }
     }
 

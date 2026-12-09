@@ -7,13 +7,13 @@ import io.github.xfacthd.microredstone.client.screen.workbench.widgets.button.Dr
 import io.github.xfacthd.microredstone.client.util.ArrowKey;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
@@ -54,26 +54,26 @@ public final class ContextMenu extends SimpleTransientContainerWidget {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!open) {
             return;
         }
 
-        if (superMenu == null && (mouseX != lastMouseX || mouseY != lastMouseY)) {
-            if (isMouseOver(mouseX, mouseY)) {
-                resetFocusOnMouseMove(mouseX, mouseY);
+        if (superMenu == null && (graphics.mouseX() != lastMouseX || graphics.mouseY() != lastMouseY)) {
+            if (isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+                resetFocusOnMouseMove(graphics.mouseX(), graphics.mouseY());
             }
-            lastMouseX = mouseX;
-            lastMouseY = mouseY;
+            lastMouseX = graphics.mouseX();
+            lastMouseY = graphics.mouseY();
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, width, height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, x, y, width, height);
 
         for (Renderable renderable : renderables) {
-            renderable.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(graphics);
         }
         if (openSubMenu != null) {
-            openSubMenu.menu.extractRenderState(graphics, mouseX, mouseY, partialTick);
+            openSubMenu.menu.extractRenderState(graphics);
         }
     }
 

@@ -9,10 +9,10 @@ import io.github.xfacthd.microredstone.client.screen.widgets.menu.ContextMenuPro
 import io.github.xfacthd.microredstone.client.util.Icon;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import org.jspecify.annotations.Nullable;
 
 public final class ToolActionButton extends SimpleButton implements DropFocusAfterClick, ActionButton<ToolsTab.ToolAction>, ContextMenuProviderProxy {
@@ -39,17 +39,17 @@ public final class ToolActionButton extends SimpleButton implements DropFocusAft
     }
 
     @Override
-    protected void extractForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractForeground(GuiGraphicsExtractor graphics) {
         if (action.isInUse(owner)) {
             graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), 0xAA169C9C);
         }
 
-        super.extractForeground(graphics, mouseX, mouseY);
+        super.extractForeground(graphics);
 
         int iconX = getX() + ICON_PADDING;
         int iconY = getY() + ICON_PADDING;
         Icon icon = action.getIcon();
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon.texture(), iconX, iconY, ICON_SIZE, ICON_SIZE, icon.color());
+        graphics.blitSprite(GuiPipeline.TEXTURED, icon.texture(), iconX, iconY, ICON_SIZE, ICON_SIZE, icon.color());
     }
 
     @Override

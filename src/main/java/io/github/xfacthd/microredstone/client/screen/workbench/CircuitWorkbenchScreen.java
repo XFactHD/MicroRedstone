@@ -24,11 +24,11 @@ import io.github.xfacthd.microredstone.common.menu.slot.ToggleableSlot;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -86,8 +86,6 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
 
     @Override
     protected void init() {
-        addRenderableOnly(canvas);
-        addRenderableOnly(toolPane);
         toolPane.init(this::addRenderableWidget);
         super.init();
         repositionElements();
@@ -120,12 +118,18 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        boolean overMenu = contextMenu.isOpen() && contextMenu.isMouseOver(mouseX, mouseY);
-        lastMouseX = overMenu ? -1 : mouseX;
-        lastMouseY = overMenu ? -1 : mouseY;
-        super.extractRenderState(graphics, lastMouseX, lastMouseY, partialTick);
-        contextMenu.extractRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        boolean overMenu = contextMenu.isOpen() && contextMenu.isMouseOver(graphics.mouseX(), graphics.mouseY());
+        lastMouseX = overMenu ? -1 : graphics.mouseX();
+        lastMouseY = overMenu ? -1 : graphics.mouseY();
+        canvas.extractRenderState(graphics);
+        toolPane.extractRenderState(graphics);
+        if (overMenu) {
+            graphics.extractWithoutMouse(() -> super.extractRenderState(graphics));
+        } else {
+            super.extractRenderState(graphics);
+        }
+        contextMenu.extractRenderState(graphics);
 
         if (isDraggingCanvas) {
             graphics.requestCursor(CursorTypes.RESIZE_ALL);
@@ -133,26 +137,26 @@ public final class CircuitWorkbenchScreen extends AbstractContainerScreen<Circui
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
         if (floatingNode != null) {
-            CircuitCanvas.drawPartNode(graphics, floatingNode.node().getIcon(), mouseX - 4, mouseY - 4, floatingNode.rotation(), CircuitCanvas.PART_SIZE);
+            CircuitCanvas.drawPartNode(graphics, floatingNode.node().getIcon(), graphics.mouseX() - 4, graphics.mouseY() - 4, floatingNode.rotation(), CircuitCanvas.PART_SIZE);
         }
         if (canvas.isPullingWire() && Objects.requireNonNull(canvas.getWireInProgress()).isEmpty()) {
             Icon icon = canvas.getWireInProgress().getIcon();
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon.texture(), mouseX - 4, mouseY - 8, 8, 8, icon.color());
+            graphics.blitSprite(GuiPipeline.TEXTURED, icon.texture(), graphics.mouseX() - 4, graphics.mouseY() - 8, 8, 8, icon.color());
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, title, titleLabelX, titleLabelY, 0xFF404040, false);
         if (toolPane.getActiveTab() == ToolPaneTab.LIBRARY) {
             graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFF404040, false);

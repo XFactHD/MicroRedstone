@@ -9,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class DeferredMenuType<T extends AbstractContainerMenu> extends DeferredHolder<MenuType<?>, MenuType<T>> {
     private DeferredMenuType(ResourceKey<MenuType<?>> key) {
-        super(key);
+        super(Registries.MENU, key);
     }
 
     public static <T extends AbstractContainerMenu> DeferredMenuType<T> createMenuType(Identifier name) {

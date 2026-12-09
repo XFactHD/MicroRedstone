@@ -6,8 +6,8 @@ import io.github.xfacthd.microredstone.common.MRContent;
 import io.github.xfacthd.microredstone.common.circuit.Circuit;
 import io.github.xfacthd.microredstone.common.circuit.node.special.CompoundCircuitNode;
 import io.github.xfacthd.microredstone.common.util.Utils;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -24,7 +24,7 @@ public record StoredCircuit(@Nullable CompoundCircuitNode rootNode) implements T
     public static final Codec<StoredCircuit> CODEC = RecordCodecBuilder.create(inst -> inst.group(
             CompoundCircuitNode.CODEC.codec().optionalFieldOf("root_node").forGetter(StoredCircuit::rootNodeForSerialization)
     ).apply(inst, StoredCircuit::of));
-    public static final StreamCodec<ByteBuf, StoredCircuit> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, StoredCircuit> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.optional(CompoundCircuitNode.STREAM_CODEC),
             StoredCircuit::rootNodeForSerialization,
             StoredCircuit::of

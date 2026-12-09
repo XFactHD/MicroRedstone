@@ -2,7 +2,9 @@ package io.github.xfacthd.microredstone.client.screen.workbench.element;
 
 import io.github.xfacthd.microredstone.common.circuit.node.NodePos;
 import io.github.xfacthd.microredstone.common.circuit.prototype.special.LampPrototypeNode;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 public record LampRenderState(NodePos pos, int rotation, int inputWire, DyeColor color, boolean chainedToNeighbor, boolean powered, int packedColor) {
@@ -25,8 +27,8 @@ public record LampRenderState(NodePos pos, int rotation, int inputWire, DyeColor
 
     private static int computeColor(DyeColor color, boolean powered) {
         if (powered) {
-            return color.getTextColor();
+            return AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color);
         }
-        return ARGB.color(UNPOWERED_ALPHA, color.getTextureDiffuseColor());
+        return ARGB.color(UNPOWERED_ALPHA, CommonColors.TEXTURE_TINT_COLORS.pick(color));
     }
 }

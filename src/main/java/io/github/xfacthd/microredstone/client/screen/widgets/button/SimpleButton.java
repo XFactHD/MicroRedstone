@@ -2,10 +2,10 @@ package io.github.xfacthd.microredstone.client.screen.widgets.button;
 
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -16,16 +16,16 @@ public abstract class SimpleButton extends AbstractButton {
     }
 
     @Override
-    protected final void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        Identifier texture = getSprites().get(active, isHoveredOrFocused());
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
-        extractForeground(graphics, mouseX, mouseY);
+    protected final void extractContents(GuiGraphicsExtractor graphics) {
+        Identifier texture = getSprites().get(active, isHighlighted());
+        graphics.blitSprite(GuiPipeline.TEXTURED, texture, getX(), getY(), getWidth(), getHeight(), ARGB.white(alpha));
+        extractForeground(graphics);
         if (isHovered()) {
             graphics.requestCursor(isActive() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);
         }
     }
 
-    protected void extractForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractForeground(GuiGraphicsExtractor graphics) {
         extractDefaultLabel(graphics.textRendererForWidget(this, GuiGraphicsExtractor.HoveredTextEffects.NONE));
     }
 

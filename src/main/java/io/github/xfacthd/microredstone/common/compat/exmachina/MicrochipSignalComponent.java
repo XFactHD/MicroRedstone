@@ -3,12 +3,12 @@ package io.github.xfacthd.microredstone.common.compat.exmachina;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.microredstone.common.blockentity.MicrochipBlockEntity;
 import io.github.xfacthd.microredstone.common.redstone.RedstoneType;
-import net.commoble.exmachina.api.Channel;
-import net.commoble.exmachina.api.NodeShape;
-import net.commoble.exmachina.api.SignalComponent;
-import net.commoble.exmachina.api.SignalGraphKey;
-import net.commoble.exmachina.api.SignalStrength;
-import net.commoble.exmachina.api.TransmissionNode;
+//import net.commoble.exmachina.api.Channel;
+//import net.commoble.exmachina.api.NodeShape;
+//import net.commoble.exmachina.api.SignalComponent;
+//import net.commoble.exmachina.api.SignalGraphKey;
+//import net.commoble.exmachina.api.SignalStrength;
+//import net.commoble.exmachina.api.TransmissionNode;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
@@ -27,12 +27,12 @@ import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.ToIntFunction;
 
-final class MicrochipSignalComponent implements SignalComponent {
+final class MicrochipSignalComponent /*implements SignalComponent*/ {
     static final MicrochipSignalComponent INSTANCE = new MicrochipSignalComponent();
     static final MapCodec<MicrochipSignalComponent> CODEC = MapCodec.unit(INSTANCE);
     private static final Direction[] DIRECTIONS = Direction.values();
 
-    @Override
+    /*@Override
     public Collection<TransmissionNode> getTransmissionNodes(ResourceKey<Level> levelKey, BlockGetter level, BlockPos pos, BlockState state, Channel channel) {
         if (level.getBlockEntity(pos) instanceof MicrochipBlockEntity be) {
             Direction dir = state.getValue(BlockStateProperties.FACING);
@@ -94,5 +94,5 @@ final class MicrochipSignalComponent implements SignalComponent {
     @Override
     public MapCodec<MicrochipSignalComponent> codec() {
         return CODEC;
-    }
+    }*/
 }

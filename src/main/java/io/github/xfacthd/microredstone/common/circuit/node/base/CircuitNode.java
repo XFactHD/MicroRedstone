@@ -7,7 +7,7 @@ import io.github.xfacthd.microredstone.common.circuit.eval.EvalContext;
 import io.github.xfacthd.microredstone.common.circuit.node.CircuitNodeType;
 import io.github.xfacthd.microredstone.common.circuit.prototype.PrototypeNode;
 import io.github.xfacthd.microredstone.common.data.MRRegistries;
-import io.netty.buffer.ByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public abstract sealed class CircuitNode permits RootCircuitNode, LeafCircuitNode {
     public static final Codec<CircuitNode> CODEC = MRRegistries.CIRCUIT_NODE_TYPES.byNameCodec()
             .dispatch(CircuitNode::type, CircuitNodeType::codec);
-    public static final StreamCodec<ByteBuf, CircuitNode> STREAM_CODEC = ByteBufCodecs.idMapper(MRRegistries.CIRCUIT_NODE_TYPES)
+    public static final StreamCodec<RegistryFriendlyByteBuf, CircuitNode> STREAM_CODEC = ByteBufCodecs.registry(MRRegistries.CIRCUIT_NODE_TYPES.key())
             .dispatch(CircuitNode::type, CircuitNodeType::streamCodec);
 
     protected final Connector[] inputs;

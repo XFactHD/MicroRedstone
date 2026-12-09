@@ -3,9 +3,9 @@ package io.github.xfacthd.microredstone.common.compat.exmachina;
 import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.common.compat.CompatHandler;
-import net.commoble.exmachina.api.ExMachinaGameEvents;
-import net.commoble.exmachina.api.ExMachinaRegistries;
-import net.commoble.exmachina.api.SignalComponent;
+//import net.commoble.exmachina.api.ExMachinaGameEvents;
+//import net.commoble.exmachina.api.ExMachinaRegistries;
+//import net.commoble.exmachina.api.SignalComponent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.Level;
@@ -33,21 +33,22 @@ public final class ExMachinaCompat {
         }
     }
 
+    // FIXME: ExMachine maven is dead
     private static final class GuardedAccess {
-        private static final DeferredRegister<MapCodec<? extends SignalComponent>> COMPONENTS = DeferredRegister.create(
-                ExMachinaRegistries.SIGNAL_COMPONENT_TYPE,
-                MicroRedstone.MOD_ID
-        );
-        private static final Holder<MapCodec<? extends SignalComponent>> MICROCHIP_COMPONENT = COMPONENTS.register(
-                "microchip", () -> MicrochipSignalComponent.CODEC
-        );
+        //private static final DeferredRegister<MapCodec<? extends SignalComponent>> COMPONENTS = DeferredRegister.create(
+        //        ExMachinaRegistries.SIGNAL_COMPONENT_TYPE,
+        //        MicroRedstone.MOD_ID
+        //);
+        //private static final Holder<MapCodec<? extends SignalComponent>> MICROCHIP_COMPONENT = COMPONENTS.register(
+        //        "microchip", () -> MicrochipSignalComponent.CODEC
+        //);
 
         static void init(IEventBus modBus) {
-            COMPONENTS.register(modBus);
+            //COMPONENTS.register(modBus);
         }
 
         static void updateNeighbor(Level level, BlockPos pos) {
-            ExMachinaGameEvents.scheduleSignalGraphUpdate(level, pos);
+            //ExMachinaGameEvents.scheduleSignalGraphUpdate(level, pos);
         }
 
         private GuardedAccess() { }

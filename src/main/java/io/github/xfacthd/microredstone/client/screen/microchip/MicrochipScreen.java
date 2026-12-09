@@ -5,13 +5,17 @@ import io.github.xfacthd.microredstone.common.MRContent;
 import io.github.xfacthd.microredstone.common.menu.MicrochipMenu;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public final class MicrochipScreen extends AbstractContainerScreen<MicrochipMenu> {
     private static final Identifier BACKGROUND = Utils.id("textures/gui/microchip.png");
@@ -23,16 +27,29 @@ public final class MicrochipScreen extends AbstractContainerScreen<MicrochipMenu
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        super.extractSlot(graphics, slot, mouseX, mouseY);
-        if (slot == menu.getCircuitSlot() && !slot.hasItem()) {
-            ScreenUtils.submitTransparentFakeItem(graphics, icStack, slot.x, slot.y);
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : menu.slots) {
+            if (slot == menu.getCircuitSlot()) {
+                widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft)) {
+                    @Override
+                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                        super.extractWidgetRenderState(graphics);
+                        if (!slot.hasItem()) {
+                            ScreenUtils.submitTransparentFakeItem(graphics, icStack, slot.x, slot.y);
+                        }
+                    }
+                });
+            } else {
+                widgets.add(new SlotWidget(slot, minecraft, imageWidth, leftPos, topPos, SlotWidget.defaultTooltip(minecraft)));
+            }
         }
+        setSlotWidgets(widgets);
     }
 }

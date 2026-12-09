@@ -55,8 +55,8 @@ public final class ToolPane implements GuiEventListener, Renderable {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        getActiveTabWidget().extractRenderState(graphics, mouseX, mouseY);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        getActiveTabWidget().extractRenderState(graphics);
     }
 
     @Override

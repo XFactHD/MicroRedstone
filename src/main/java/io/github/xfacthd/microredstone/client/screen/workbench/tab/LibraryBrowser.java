@@ -14,9 +14,9 @@ import io.github.xfacthd.microredstone.common.circuit.assembler.CircuitValidator
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.TriState;
@@ -82,12 +82,12 @@ public final class LibraryBrowser extends ToolPaneTabWidget implements MultiMode
     }
 
     @Override
-    protected void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractContent(GuiGraphicsExtractor graphics) {
         graphics.text(owner.getFont(), LABEL_MODE, paneX + LABEL_X, paneY + MODE_LABEL_Y, 0xFF404040, false);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, INVENTORY, invX, invY, INVENTORY_WIDTH, INVENTORY_HEIGHT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, INVENTORY, invX, invY, INVENTORY_WIDTH, INVENTORY_HEIGHT);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT, slotX, slotY, SLOT_SIZE, SLOT_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, SLOT, slotX, slotY, SLOT_SIZE, SLOT_SIZE);
         if (!owner.getMenu().getCircuitSlot().hasItem()) {
             ScreenUtils.submitTransparentFakeItem(graphics, dummyCircuit, slotX + 1, slotY + 1);
         }
@@ -176,22 +176,22 @@ public final class LibraryBrowser extends ToolPaneTabWidget implements MultiMode
 
     @Override
     public void updateWidgetVisibility(boolean active) {
-        modeBtnImport.visible = active;
-        modeBtnExport.visible = active;
+        modeBtnImport.setVisible(active);
+        modeBtnExport.setVisible(active);
         owner.getSlots().forEach(slot -> slot.setActive(active));
 
         boolean isImport = active && mode == Mode.IMPORT;
         if (wasImport != isImport) {
-            importActionButtons.forEach(btn -> btn.visible = isImport);
+            importActionButtons.forEach(btn -> btn.setVisible(isImport));
             wasImport = isImport;
         }
         boolean isExport = active && mode == Mode.EXPORT;
         if (wasExport != isExport) {
-            exportNameEditBox.visible = isExport;
-            exportActionButtons.forEach(btn -> btn.visible = isExport);
+            exportNameEditBox.setVisible(isExport);
+            exportActionButtons.forEach(btn -> btn.setVisible(isExport));
             wasExport = isExport;
         }
-        if (!exportNameEditBox.visible) {
+        if (!exportNameEditBox.isVisible()) {
             exportNameEditBox.clearInvalidState();
         }
     }

@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.microredstone.common.circuit.node.special.CompoundCircuitNode;
 import io.github.xfacthd.microredstone.common.net.MRStreamCodecs;
-import io.netty.buffer.ByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.util.Util;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.StreamCodec;
@@ -30,7 +30,7 @@ public record CircuitLibraryEntry(
             ExtraCodecs.INSTANT_ISO8601.fieldOf("time_modified").forGetter(CircuitLibraryEntry::timeModified),
             ShareInfo.CODEC.fieldOf("share_info").forGetter(CircuitLibraryEntry::shareInfo)
     ).apply(inst, CircuitLibraryEntry::new));
-    public static final StreamCodec<ByteBuf, CircuitLibraryEntry> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, CircuitLibraryEntry> STREAM_CODEC = StreamCodec.composite(
             UUIDUtil.STREAM_CODEC,
             CircuitLibraryEntry::id,
             CompoundCircuitNode.STREAM_CODEC,

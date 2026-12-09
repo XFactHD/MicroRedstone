@@ -54,15 +54,15 @@ final class PropertiesDialogScreen extends DialogScreen {
     }
 
     @Override
-    protected int extractContent(GuiGraphicsExtractor graphics, int contentX, int mouseX, int mouseY, float partialTick) {
-        int contentY = super.extractContent(graphics, contentX, mouseX, mouseY, partialTick);
+    protected int extractContent(GuiGraphicsExtractor graphics, int contentX) {
+        int contentY = super.extractContent(graphics, contentX);
         for (FormattedProperty line : propertyLines) {
             graphics.text(font, line.label(), contentX, contentY, 0xFF404040, false);
             FormattedProperty.Value value = line.value();
             graphics.text(font, value.text(), propValueX, contentY, 0xFF404040, false);
             Component tooltip = value.tooltip();
-            if (tooltip != null && mouseY >= contentY && mouseY < contentY + font.lineHeight && mouseX >= propValueX && mouseX < propValueX + value.valueWidth()) {
-                graphics.setTooltipForNextFrame(tooltip, mouseX, mouseY);
+            if (tooltip != null && graphics.mouseY() >= contentY && graphics.mouseY() < contentY + font.lineHeight && graphics.mouseY() >= propValueX && graphics.mouseY() < propValueX + value.valueWidth()) {
+                graphics.setTooltipForNextFrame(tooltip, graphics.mouseY(), graphics.mouseY());
             }
             contentY += font.lineHeight;
         }

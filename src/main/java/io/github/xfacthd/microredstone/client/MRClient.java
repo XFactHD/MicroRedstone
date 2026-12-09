@@ -1,5 +1,6 @@
 package io.github.xfacthd.microredstone.client;
 
+import com.mojang.serialization.MapCodec;
 import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.client.model.UnbakedMicrochipModel;
 import io.github.xfacthd.microredstone.client.net.ClientNetworkHandler;
@@ -11,39 +12,46 @@ import io.github.xfacthd.microredstone.client.texture.PortOverlaySource;
 import io.github.xfacthd.microredstone.client.texture.StackingSource;
 import io.github.xfacthd.microredstone.common.MRContent;
 import io.github.xfacthd.microredstone.common.data.library.ClientCircuitLibrary;
-import io.github.xfacthd.microredstone.common.util.Utils;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.texture.atlas.SpriteSource;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterSpriteSourcesEvent;
+import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(value = MicroRedstone.MOD_ID, dist = Dist.CLIENT)
 public final class MRClient {
+    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(MicroRedstone.MOD_ID);
+    private static final DeferredRegister<MapCodec<? extends SpriteSource>> SPRITE_SOURCES = register(ClientRegistries.SPRITE_SOURCE_TYPE);
+    private static final DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> BLOCK_STATE_MODELS = register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE);
+
     public MRClient(IEventBus modBus) {
-        modBus.addListener(MRClient::onRegisterSpriteSourceTypes);
-        modBus.addListener(MRClient::onRegisterBlockModels);
-        modBus.addListener(MRClient::onRegisterMenuScreens);
+        MENU_SCREENS.register(modBus);
+        SPRITE_SOURCES.register(modBus);
+        BLOCK_STATE_MODELS.register(modBus);
+
+        MENU_SCREENS.registerScreen(MRContent.MENU_TYPE_MICROCHIP, MicrochipScreen::new);
+        MENU_SCREENS.registerScreen(MRContent.MENU_TYPE_MICROCHIP_CIRCUIT, MicrochipCircuitScreen::new);
+        MENU_SCREENS.registerScreen(MRContent.MENU_TYPE_CIRCUIT_WORKBENCH, CircuitWorkbenchScreen::new);
+
+        SPRITE_SOURCES.register("mask", () -> AreaMaskSource.CODEC);
+        SPRITE_SOURCES.register("port_overlay", () -> PortOverlaySource.CODEC);
+        SPRITE_SOURCES.register("stacking", () -> StackingSource.CODEC);
+
+        BLOCK_STATE_MODELS.register("microchip", () -> UnbakedMicrochipModel.CODEC);
+
         modBus.addListener(ClientNetworkHandler::onRegisterClientPayloadHandlers);
 
         NeoForge.EVENT_BUS.addListener(ClientCircuitLibrary::onPlayerDisconnect);
     }
 
-    private static void onRegisterSpriteSourceTypes(RegisterSpriteSourcesEvent event) {
-        event.register(AreaMaskSource.ID, AreaMaskSource.CODEC);
-        event.register(PortOverlaySource.ID, PortOverlaySource.CODEC);
-        event.register(StackingSource.ID, StackingSource.CODEC);
-    }
-
-    private static void onRegisterBlockModels(RegisterBlockStateModels event) {
-        event.registerModel(Utils.id("microchip"), UnbakedMicrochipModel.CODEC);
-    }
-
-    private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(MRContent.MENU_TYPE_MICROCHIP.value(), MicrochipScreen::new);
-        event.register(MRContent.MENU_TYPE_MICROCHIP_CIRCUIT.value(), MicrochipCircuitScreen::new);
-        event.register(MRContent.MENU_TYPE_CIRCUIT_WORKBENCH.value(), CircuitWorkbenchScreen::new);
+    private static <T> DeferredRegister<T> register(ResourceKey<Registry<T>> key) {
+        return DeferredRegister.create(key, MicroRedstone.MOD_ID);
     }
 }

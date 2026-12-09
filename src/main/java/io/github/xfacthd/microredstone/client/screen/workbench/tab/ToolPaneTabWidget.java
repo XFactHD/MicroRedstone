@@ -10,11 +10,11 @@ import io.github.xfacthd.microredstone.client.screen.workbench.widgets.button.Ac
 import io.github.xfacthd.microredstone.client.screen.workbench.widgets.button.ToolPaneTabButton;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
@@ -42,12 +42,12 @@ public abstract sealed class ToolPaneTabWidget implements GuiEventListener permi
         this.tabButton = new ToolPaneTabButton(toolPane, getType(), 0, 0);
     }
 
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, paneX, paneY, TOOL_PANE_WIDTH, height);
-        extractContent(graphics, mouseX, mouseY);
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, paneX, paneY, TOOL_PANE_WIDTH, height);
+        extractContent(graphics);
     }
 
-    protected abstract void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY);
+    protected abstract void extractContent(GuiGraphicsExtractor graphics);
 
     public final void initHeader(Consumer<AbstractWidget> widgetAdder) {
         widgetAdder.accept(tabButton);

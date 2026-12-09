@@ -12,7 +12,7 @@ final class Separator implements MenuEntry {
     private int width;
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.horizontalLine(x + LINE_OFF_X, x + width - 1 - LINE_OFF_X, y + LINE_OFF_Y, ContextMenu.HIGHLIGHT_COLOR);
     }
 

@@ -5,7 +5,9 @@ import io.github.xfacthd.microredstone.client.screen.workbench.wire.RoutedWire;
 import io.github.xfacthd.microredstone.common.circuit.connection.WireNode;
 import io.github.xfacthd.microredstone.common.circuit.connection.WireType;
 import io.github.xfacthd.microredstone.common.circuit.node.NodePos;
+import net.minecraft.client.renderer.blockentity.AbstractSignRenderer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.ArrayList;
@@ -79,9 +81,9 @@ public record WireRenderState(WireType type, DyeColor color, List<NodePos> nodes
             return 0xFFFFFFFF;
         }
         if (powered) {
-            return color.getTextColor();
+            return AbstractSignRenderer.BRIGHT_TEXT_COLORS.pick(color);
         }
-        return color.getTextureDiffuseColor();
+        return CommonColors.TEXTURE_TINT_COLORS.pick(color);
     }
 
     public record WireSection(int minX, int minY, int maxX, int maxY) { }

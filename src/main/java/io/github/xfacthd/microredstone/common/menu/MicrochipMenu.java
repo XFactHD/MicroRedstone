@@ -76,7 +76,7 @@ public final class MicrochipMenu extends AbstractContainerMenu {
 
     @FunctionalInterface
     private interface CircuitSlotFactory {
-        CircuitSlotFactory CLIENT = (x, y) -> new Slot(new SingleItemContainer(), 0, x, y);
+        CircuitSlotFactory CLIENT = (x, y) -> new Slot(new SingleItemContainer(), 0, x, y, Slot.Section.CONTAINER);
 
         static CircuitSlotFactory server(MicrochipBlockEntity blockEntity) {
             return (x, y) -> new CircuitSlot(blockEntity, x, y);

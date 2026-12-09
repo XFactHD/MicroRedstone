@@ -2,7 +2,6 @@ package io.github.xfacthd.microredstone.client.screen.workbench.element;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import io.github.xfacthd.microredstone.client.screen.workbench.widgets.CircuitCanvas;
 import io.github.xfacthd.microredstone.client.screen.workbench.widgets.PartBlitter;
@@ -10,9 +9,9 @@ import io.github.xfacthd.microredstone.common.circuit.node.NodePos;
 import io.github.xfacthd.microredstone.common.circuit.prototype.special.LampPrototypeNode;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -49,7 +48,7 @@ public record CircuitCanvasContentRenderState(
         ScreenRectangle bounds = getBounds(canvasX, canvasY, scissorArea);
         TextureAtlas guiAtlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI);
         TextureAtlasSprite whiteSprite = guiAtlas.getSprite(WHITE_SPRITE);
-        TextureSetup textureSetup = TextureSetup.singleTexture(guiAtlas.getTextureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
+        TextureSetup textureSetup = TextureSetup.singleTexture(guiAtlas.getTexture().textureView(), RenderSystem.getSamplerCache().getRepeat(FilterMode.NEAREST));
         return new CircuitCanvasContentRenderState(parts, wires, lamps, canvasX, canvasY, guiAtlas, whiteSprite, textureSetup, bounds, scissorArea);
     }
 
@@ -134,8 +133,8 @@ public record CircuitCanvasContentRenderState(
     }
 
     @Override
-    public RenderPipeline pipeline() {
-        return RenderPipelines.GUI_TEXTURED;
+    public GuiPipeline pipeline() {
+        return GuiPipeline.TEXTURED;
     }
 
     private static @Nullable ScreenRectangle getBounds(int x, int y, @Nullable ScreenRectangle scissorArea) {

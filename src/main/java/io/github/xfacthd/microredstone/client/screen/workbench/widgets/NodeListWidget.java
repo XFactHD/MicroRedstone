@@ -10,7 +10,7 @@ import io.github.xfacthd.microredstone.common.circuit.prototype.spec.IconConfig;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -64,7 +64,7 @@ public final class NodeListWidget extends ScrollableWidget {
         boolean mouseOverY = mouseY >= minY && mouseY < maxY;
         boolean canScroll = entriesHeight > innerHeight;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, minX - 1, minY - 1, ENTRY_WIDTH + 2, innerHeight + 2);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, minX - 1, minY - 1, ENTRY_WIDTH + 2, innerHeight + 2);
 
         graphics.enableScissor(minX, minY, maxX, maxY);
 
@@ -79,7 +79,7 @@ public final class NodeListWidget extends ScrollableWidget {
 
             boolean hovered = mouseOverX && mouseOverY && mouseY >= y && mouseY < y + ENTRY_HEIGHT;
             Identifier sprite = hovered ? BUTTON_HOVER : BUTTON;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, minX, y, ENTRY_WIDTH, ENTRY_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, sprite, minX, y, ENTRY_WIDTH, ENTRY_HEIGHT);
 
             CircuitCanvas.drawPartNode(graphics, entry.icon(), minX + CircuitWorkbenchScreen.PADDING, y + ICON_OFF_Y, 0, ENTRY_ICON_SIZE);
 
@@ -101,11 +101,11 @@ public final class NodeListWidget extends ScrollableWidget {
 
         graphics.disableScissor();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, scrollbarX, minY - 1, SCROLLER_BG_WIDTH, innerHeight + 2);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, scrollbarX, minY - 1, SCROLLER_BG_WIDTH, innerHeight + 2);
         if (canScroll) {
             float scrollFactor = (float) getScrollOffset() / (entriesHeight - innerHeight);
             int scrollerY = minY + (int) (scrollFactor * (innerHeight - SCROLLER_HANDLE_HEIGHT));
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER_HANDLE, innerScrollbarX, scrollerY, SCROLLER_HANDLE_WIDTH, SCROLLER_HANDLE_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER_HANDLE, innerScrollbarX, scrollerY, SCROLLER_HANDLE_WIDTH, SCROLLER_HANDLE_HEIGHT);
         }
 
         if (isDragging()) {

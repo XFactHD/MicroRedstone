@@ -39,9 +39,9 @@ import io.github.xfacthd.microredstone.common.util.registration.DeferredDataComp
 import io.github.xfacthd.microredstone.common.util.registration.DeferredDataComponentTypeRegister;
 import io.github.xfacthd.microredstone.common.util.registration.DeferredMenuType;
 import io.github.xfacthd.microredstone.common.util.registration.DeferredMenuTypeRegister;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.BlockItem;
@@ -203,7 +203,7 @@ public final class MRContent {
     }
 
     private static <T extends CircuitNode> Holder<CircuitNodeType<?>> registerCircuitNodeType(
-            String name, MapCodec<T> codec, StreamCodec<ByteBuf, T> streamCodec
+            String name, MapCodec<T> codec, StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec
     ) {
         return CIRCUIT_NODES.register(name, () -> new CircuitNodeType<>(codec, streamCodec));
     }

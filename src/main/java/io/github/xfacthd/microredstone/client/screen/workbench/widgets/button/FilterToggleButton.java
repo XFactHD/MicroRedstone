@@ -7,10 +7,10 @@ import io.github.xfacthd.microredstone.common.data.library.ShareType;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 
 public final class FilterToggleButton extends SimpleButton implements DropFocusAfterClick, ActionButton<ShareType> {
@@ -33,10 +33,10 @@ public final class FilterToggleButton extends SimpleButton implements DropFocusA
     }
 
     @Override
-    protected void extractForeground(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractForeground(GuiGraphicsExtractor graphics) {
         int iconX = getX() + ICON_OFFSET;
         int iconY = getY() + ICON_OFFSET;
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, filter.getIcon(), iconX, iconY, ICON_SIZE, ICON_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, filter.getIcon(), iconX, iconY, ICON_SIZE, ICON_SIZE);
     }
 
     private boolean isEnabled() {

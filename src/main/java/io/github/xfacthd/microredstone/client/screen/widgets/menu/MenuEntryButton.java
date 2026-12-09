@@ -105,15 +105,15 @@ final class MenuEntryButton extends AbstractButton implements MenuEntry, DropFoc
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        if (isHoveredOrFocused()) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
+        if (isHighlighted()) {
             graphics.fill(getX(), getY(), getRight(), getBottom(), HIGHLIGHT_COLOR);
         }
         extractTitle(graphics, font, ARGB.color(alpha, active ? 0xFFFFFFFF : 0xFFA0A0A0));
-        handleSubMenuState(mouseX, mouseY);
+        handleSubMenuState(graphics.mouseX(), graphics.mouseY());
 
         if (isHovered() && ellipsized) {
-            graphics.setTooltipForNextFrame(getMessage(), mouseX, mouseY);
+            graphics.setTooltipForNextFrame(getMessage(), graphics.mouseX(), graphics.mouseY());
         }
         if (isHovered()) {
             graphics.requestCursor(isActive() ? CursorTypes.POINTING_HAND : CursorTypes.NOT_ALLOWED);

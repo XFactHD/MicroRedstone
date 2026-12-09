@@ -23,11 +23,11 @@ import io.github.xfacthd.microredstone.common.circuit.node.base.RootCircuitNode;
 import io.github.xfacthd.microredstone.common.circuit.node.primitive.PrimitiveCircuitNode;
 import io.github.xfacthd.microredstone.common.circuit.prototype.PrototypeNode;
 import io.github.xfacthd.microredstone.common.circuit.prototype.special.ReferencePrototypeNode;
-import io.netty.buffer.ByteBuf;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntIterators;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntListIterator;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import org.jspecify.annotations.Nullable;
@@ -48,7 +48,7 @@ public final class CompoundCircuitNode extends RootCircuitNode implements Iterab
             Connector.CODEC.listOf().fieldOf("inputs").forGetter(node -> List.of(node.inputs)),
             Connector.CODEC.listOf().fieldOf("outputs").forGetter(node -> List.of(node.outputs))
     ).apply(inst, CompoundCircuitNode::new));
-    public static final StreamCodec<ByteBuf, CompoundCircuitNode> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, CompoundCircuitNode> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8,
             CompoundCircuitNode::getName,
             NodeEntry.STREAM_CODEC.apply(ByteBufCodecs.list()),

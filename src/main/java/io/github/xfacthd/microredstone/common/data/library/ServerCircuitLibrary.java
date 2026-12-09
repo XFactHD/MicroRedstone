@@ -24,8 +24,7 @@ public final class ServerCircuitLibrary extends SavedData {
     private static final SavedDataType<ServerCircuitLibrary> TYPE = new SavedDataType<>(
             Utils.id("circuit_library"),
             () -> new ServerCircuitLibrary(new Object2ObjectOpenHashMap<>()),
-            CODEC.xmap(ServerCircuitLibrary::new, ServerCircuitLibrary::getLibraries),
-            null
+            CODEC.xmap(ServerCircuitLibrary::new, ServerCircuitLibrary::getLibraries)
     );
 
     private final Map<UUID, PlayerCircuitLibrary> playerLibraries;

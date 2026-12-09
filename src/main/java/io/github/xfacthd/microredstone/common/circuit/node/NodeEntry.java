@@ -5,7 +5,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.xfacthd.microredstone.common.circuit.connection.WirePair;
 import io.github.xfacthd.microredstone.common.circuit.eval.EvalContext;
 import io.github.xfacthd.microredstone.common.circuit.node.base.CircuitNode;
-import io.netty.buffer.ByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
@@ -16,7 +16,7 @@ import net.minecraft.network.codec.StreamCodec;
  */
 public record NodeEntry<T extends CircuitNode>(T node, NodePos pos, int rotation, WirePair[] inputs, WirePair[] outputs) {
     public static final Codec<NodeEntry<CircuitNode>> CODEC = codec(CircuitNode.CODEC);
-    public static final StreamCodec<ByteBuf, NodeEntry<CircuitNode>> STREAM_CODEC = streamCodec(CircuitNode.STREAM_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, NodeEntry<CircuitNode>> STREAM_CODEC = streamCodec(CircuitNode.STREAM_CODEC);
 
     public void evaluate(EvalContext context) {
         node.evaluate(context, inputs, outputs);
@@ -32,7 +32,7 @@ public record NodeEntry<T extends CircuitNode>(T node, NodePos pos, int rotation
         ).apply(inst, NodeEntry::new));
     }
 
-    public static <T extends CircuitNode> StreamCodec<ByteBuf, NodeEntry<T>> streamCodec(StreamCodec<ByteBuf, T> nodeCodec) {
+    public static <T extends CircuitNode> StreamCodec<RegistryFriendlyByteBuf, NodeEntry<T>> streamCodec(StreamCodec<? super RegistryFriendlyByteBuf, T> nodeCodec) {
         return StreamCodec.composite(
                 nodeCodec,
                 NodeEntry::node,

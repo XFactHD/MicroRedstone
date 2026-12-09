@@ -3,12 +3,11 @@ package io.github.xfacthd.microredstone.client.screen.widgets;
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.IntSupplier;
@@ -60,18 +59,18 @@ public final class Scrollbar implements GuiEventListener, Renderable {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (!visible) {
             return;
         }
 
         if (withBackground) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, x - 1, y - 1, BACKGROUND_WIDTH, barHeight + 2);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, x - 1, y - 1, BACKGROUND_WIDTH, barHeight + 2);
         }
         if (active) {
             float scrollFactor = (float) offset / (contentHeight - listHeight);
             int scrollerY = y + (int) (scrollFactor * (barHeight - SCROLLER_HEIGHT));
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SCROLLER, x, scrollerY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, SCROLLER, x, scrollerY, SCROLLER_WIDTH, SCROLLER_HEIGHT);
         }
     }
 
@@ -104,7 +103,7 @@ public final class Scrollbar implements GuiEventListener, Renderable {
         if (active && event.button() == InputConstants.MOUSE_BUTTON_LEFT && (dragging || isMouseOver(event.x(), event.y()))) {
             int maxOffset = contentHeight - listHeight;
             double offset = (event.y() - y - (SCROLLER_HEIGHT / 2F)) / (barHeight - SCROLLER_HEIGHT);
-            this.offset = (int) Mth.clamp(offset * maxOffset, 0, maxOffset);
+            this.offset = (int) Math.clamp(offset * maxOffset, 0, maxOffset);
             dragging = true;
             return true;
         }

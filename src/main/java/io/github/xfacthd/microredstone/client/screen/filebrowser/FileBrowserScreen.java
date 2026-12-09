@@ -7,6 +7,7 @@ import io.github.xfacthd.microredstone.common.util.Utils;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
@@ -14,7 +15,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -147,7 +147,7 @@ public final class FileBrowserScreen extends Screen {
 
     @Override
     protected void init() {
-        scrollbar = addRenderableOnly(new Scrollbar(0, 0, LIST_HEIGHT, ENTRIES_HEIGHT, true, true, () -> currEntries.size() * ENTRY_HEIGHT, this::isMouseOverList, scrollbar));
+        scrollbar = new Scrollbar(0, 0, LIST_HEIGHT, ENTRIES_HEIGHT, true, true, () -> currEntries.size() * ENTRY_HEIGHT, this::isMouseOverList, scrollbar);
 
         actionButtonBack = addRenderableWidget(new ImageButton(ACTION_BUTTON_SIZE, ACTION_BUTTON_SIZE, SPRITES_BACK, this::back, Component.empty()));
         actionButtonForward = addRenderableWidget(new ImageButton(ACTION_BUTTON_SIZE, ACTION_BUTTON_SIZE, SPRITES_FORWARD, this::forward, Component.empty()));
@@ -183,11 +183,11 @@ public final class FileBrowserScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         extractMenuBackground(graphics);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, WIDTH, HEIGHT, WIDTH, HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, 0, 0, WIDTH, HEIGHT, WIDTH, HEIGHT);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, type.icon, leftPos + PADDING, topPos + PADDING, ICON_SIZE, ICON_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, type.icon, leftPos + PADDING, topPos + PADDING, ICON_SIZE, ICON_SIZE);
         graphics.text(font, title, leftPos + TITLE_X, topPos + TITLE_Y, 0xFF404040, false);
 
         int nameLabelX = leftPos + FILE_NAME_EDIT_X - 2 - font.width(LABEL_FILE_NAME);
@@ -202,7 +202,14 @@ public final class FileBrowserScreen extends Screen {
 
         extractPath(graphics);
         scrollbar.update();
-        extractEntries(graphics, mouseX, mouseY);
+        extractEntries(graphics);
+    }
+
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        scrollbar.extractRenderState(graphics);
+        super.extractRenderState(graphics);
+
     }
 
     private void extractPath(GuiGraphicsExtractor graphics) {
@@ -216,7 +223,7 @@ public final class FileBrowserScreen extends Screen {
         graphics.disableScissor();
     }
 
-    private void extractEntries(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractEntries(GuiGraphicsExtractor graphics) {
         if (dirEmpty || noMatchingFiles) {
             Component text = dirEmpty ? MSG_DIR_EMPTY : MSG_DIR_NO_MATCHING_FILES;
             int textWidth = font.width(text);
@@ -247,10 +254,10 @@ public final class FileBrowserScreen extends Screen {
             }
 
             DirEntry entry = currEntries.get(i);
-            if (i == selectedEntry || (mouseX >= entryMinX && mouseX < entryMaxX && mouseY >= minEntryY && mouseY < maxEntryY)) {
+            if (i == selectedEntry || (graphics.mouseX() >= entryMinX && graphics.mouseX() < entryMaxX && graphics.mouseY() >= minEntryY && graphics.mouseY() < maxEntryY)) {
                 graphics.fill(entryMinX, minEntryY, entryMaxX, maxEntryY, 0xFFFFFFFF);
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, entry.icon(), entryIconX, minEntryY + SMALL_PADDING, ICON_SIZE, ICON_SIZE);
+            graphics.blitSprite(GuiPipeline.TEXTURED, entry.icon(), entryIconX, minEntryY + SMALL_PADDING, ICON_SIZE, ICON_SIZE);
             graphics.text(font, entry.name(), entryNameX, minEntryY + 2, 0xFF404040, false);
         }
         graphics.disableScissor();

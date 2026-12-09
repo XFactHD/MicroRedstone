@@ -15,7 +15,7 @@ import java.util.Objects;
 
 public final class CircuitSlot extends Slot {
     public CircuitSlot(MicrochipBlockEntity blockEntity, int x, int y) {
-        super(new CircuitContainer(blockEntity), 0, x, y);
+        super(new CircuitContainer(blockEntity), 0, x, y, Section.CONTAINER);
     }
 
     @Override

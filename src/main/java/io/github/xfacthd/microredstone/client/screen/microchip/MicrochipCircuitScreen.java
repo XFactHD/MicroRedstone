@@ -8,10 +8,10 @@ import io.github.xfacthd.microredstone.common.circuit.node.special.CompoundCircu
 import io.github.xfacthd.microredstone.common.menu.MicrochipCircuitMenu;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -47,14 +47,13 @@ public final class MicrochipCircuitScreen extends AbstractContainerScreen<Microc
 
         canvas.computeWindowPos(leftPos, topPos);
         canvas.drag(0, 0); // Clamp canvas offset
-        addRenderableOnly(canvas);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
 
         if (isDragging()) {
             graphics.requestCursor(CursorTypes.RESIZE_ALL);
@@ -62,7 +61,13 @@ public final class MicrochipCircuitScreen extends AbstractContainerScreen<Microc
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        canvas.extractRenderState(graphics);
+        super.extractRenderState(graphics);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, fullTitle, titleLabelX, titleLabelY, 0xFF404040, false);
     }
 

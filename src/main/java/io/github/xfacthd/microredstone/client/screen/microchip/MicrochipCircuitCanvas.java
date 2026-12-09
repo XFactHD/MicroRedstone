@@ -16,6 +16,7 @@ import io.github.xfacthd.microredstone.common.circuit.node.special.CompoundCircu
 import io.github.xfacthd.microredstone.common.circuit.node.special.LampCircuitNode;
 import io.github.xfacthd.microredstone.common.circuit.prototype.spec.IconConfig;
 import io.github.xfacthd.microredstone.common.util.Utils;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.DyeColor;
 import org.jspecify.annotations.Nullable;
 
@@ -31,13 +32,12 @@ final class MicrochipCircuitCanvas extends AbstractCircuitCanvas {
 
     @Override
     protected void collectCanvasContent(
+            GuiGraphicsExtractor graphics,
             int canvasX,
             int canvasY,
             List<PartRenderState> parts,
             List<WireRenderState> wires,
-            List<LampRenderState> lamps,
-            int mouseX,
-            int mouseY
+            List<LampRenderState> lamps
     ) {
         parts.addAll(this.parts);
         wires.addAll(this.wires);

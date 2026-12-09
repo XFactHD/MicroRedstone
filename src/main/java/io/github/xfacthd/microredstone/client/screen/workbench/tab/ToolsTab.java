@@ -43,7 +43,7 @@ public final class ToolsTab extends ToolPaneTabWidget {
     }
 
     @Override
-    protected void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractContent(GuiGraphicsExtractor graphics) {
         actionButtons.forEach((button) -> button.active = button.getAction().isActive(this));
     }
 
@@ -64,7 +64,7 @@ public final class ToolsTab extends ToolPaneTabWidget {
 
     @Override
     public void updateWidgetVisibility(boolean active) {
-        actionButtons.forEach(btn -> btn.visible = active);
+        actionButtons.forEach(btn -> btn.setVisible(active));
     }
 
     @Override

@@ -36,7 +36,6 @@ public record PortOverlaySource(Identifier sprite, Map<Port, WireType> portOverl
             Codec.unboundedMap(Port.CODEC, WireType.CODEC).fieldOf("ports").forGetter(PortOverlaySource::portOverlays),
             Codec.STRING.optionalFieldOf("type_prefix").forGetter(PortOverlaySource::typePrefix)
     ).apply(inst, PortOverlaySource::new));
-    public static final Identifier ID = Utils.id("port_overlay");
 
     public PortOverlaySource(Identifier sprite, Map<Port, WireType> portOverlays) {
         this(sprite, portOverlays, Optional.empty());

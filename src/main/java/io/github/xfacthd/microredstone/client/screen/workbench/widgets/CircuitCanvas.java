@@ -32,9 +32,9 @@ import io.github.xfacthd.microredstone.common.circuit.prototype.PlaceableNode;
 import io.github.xfacthd.microredstone.common.circuit.prototype.spec.IconConfig;
 import io.github.xfacthd.microredstone.common.circuit.prototype.PrototypeNode;
 import io.github.xfacthd.microredstone.common.util.Utils;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.util.Util;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
@@ -79,13 +79,12 @@ public final class CircuitCanvas extends AbstractCircuitCanvas implements Circui
 
     @Override
     protected void collectCanvasContent(
+            GuiGraphicsExtractor graphics,
             int canvasX,
             int canvasY,
             List<PartRenderState> parts,
             List<WireRenderState> wires,
-            List<LampRenderState> lamps,
-            int mouseX,
-            int mouseY
+            List<LampRenderState> lamps
     ) {
         Set<NodePos> partPositions = new HashSet<>();
         partGrid.forEach(node -> {
@@ -120,7 +119,7 @@ public final class CircuitCanvas extends AbstractCircuitCanvas implements Circui
         }
 
         if (wireInProgress != null) {
-            wireInProgress.repath(this, mouseX, mouseY);
+            wireInProgress.repath(this, graphics.mouseX(), graphics.mouseY());
 
             WireType type = wireInProgress.getType();
             DyeColor color = wireInProgress.getColor();
@@ -151,9 +150,9 @@ public final class CircuitCanvas extends AbstractCircuitCanvas implements Circui
     }
 
     @Override
-    protected void extractCanvasOverlays(GuiGraphicsExtractor graphics, int canvasX, int canvasY, int mouseX, int mouseY) {
+    protected void extractCanvasOverlays(GuiGraphicsExtractor graphics, int canvasX, int canvasY) {
         FloatingNode floatingNode = owner.getFloatingNode();
-        NodePos hovered = getNodePlacementPos(mouseX, mouseY, floatingNode);
+        NodePos hovered = getNodePlacementPos(graphics.mouseX(), graphics.mouseY(), floatingNode);
         if (floatingNode != null) {
             NodePos pos = floatingNode.lastPos();
             if (pos != null) {
@@ -163,7 +162,7 @@ public final class CircuitCanvas extends AbstractCircuitCanvas implements Circui
             }
 
             boolean canPlace = hovered != null && floatingNode.canPlaceAt(this, hovered);
-            if (hovered != null && (!canPlace || !hovered.equals(pos) || !hovered.equals(getNodePos(mouseX, mouseY)))) {
+            if (hovered != null && (!canPlace || !hovered.equals(pos) || !hovered.equals(getNodePos(graphics.mouseX(), graphics.mouseY())))) {
                 int targetX = canvasX + BORDER_TOP_LEFT + hovered.x() * PART_SLOT_SIZE;
                 int targetY = canvasY + BORDER_TOP_LEFT + hovered.y() * PART_SLOT_SIZE;
                 int color = canPlace ? 0xFF00FF00 : 0xFFFF0000;
@@ -174,21 +173,21 @@ public final class CircuitCanvas extends AbstractCircuitCanvas implements Circui
         PlaceableNode node;
         if (isPullingWire() && hovered != null && (node = partGrid.getPartNode(hovered)) != null) {
             // If the coarse pos is non-null, then this is as well
-            ExactNodePos exactPos = Objects.requireNonNull(getExactNodePos(mouseX, mouseY));
+            ExactNodePos exactPos = Objects.requireNonNull(getExactNodePos(graphics.mouseX(), graphics.mouseY()));
             Port port = wireInProgress.getTargettedPort(exactPos);
             WireType type = wireInProgress.getType();
             if (port != null && canConnectToPart(node, hovered, port, type)) {
                 Identifier icon = PORT_BORDERS[port.ordinal() << 1 | type.ordinal()];
                 int iconX = canvasX + BORDER_TOP_LEFT + hovered.x() * PART_SLOT_SIZE;
                 int iconY = canvasY + BORDER_TOP_LEFT + hovered.y() * PART_SLOT_SIZE;
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, iconX, iconY, PART_SIZE + 2, PART_SIZE + 2);
+                graphics.blitSprite(GuiPipeline.TEXTURED, icon, iconX, iconY, PART_SIZE + 2, PART_SIZE + 2);
             }
         }
     }
 
     @Override
-    protected void extractAdditionalContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        NodePos hovered = getNodePos(mouseX, mouseY);
+    protected void extractAdditionalContent(GuiGraphicsExtractor graphics) {
+        NodePos hovered = getNodePos(graphics.mouseX(), graphics.mouseY());
         Component cellText = Component.translatable(
                 CELL_COORD_TRANSLATION,
                 formatCellCoord(hovered, NodePos::x),

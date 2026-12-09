@@ -21,8 +21,8 @@ import io.github.xfacthd.microredstone.common.data.library.ClientCircuitLibrary;
 import io.github.xfacthd.microredstone.common.data.library.ShareType;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -74,14 +74,14 @@ public final class PartsList extends ToolPaneTabWidget implements MultiModeTab<P
     }
 
     @Override
-    protected void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractContent(GuiGraphicsExtractor graphics) {
         graphics.text(owner.getFont(), LABEL_MODE, paneX + LABEL_X, paneY + MODE_LABEL_Y, 0xFF404040, false);
 
         switch (mode) {
-            case GATES -> partListWidget.extractRenderState(graphics, mouseX, mouseY);
+            case GATES -> partListWidget.extractRenderState(graphics, graphics.mouseX(), graphics.mouseY());
             case LIBRARY -> {
                 graphics.text(owner.getFont(), LABEL_FILTER, paneX + LABEL_X, paneY + FILTER_LABEL_Y, 0xFF404040, false);
-                importListWidget.extractRenderState(graphics, mouseX, mouseY);
+                importListWidget.extractRenderState(graphics, graphics.mouseX(), graphics.mouseY());
             }
         }
 
@@ -97,10 +97,10 @@ public final class PartsList extends ToolPaneTabWidget implements MultiModeTab<P
 
             int iconX = minX + (width / 2) - (ICON_DELETE_SIZE / 2);
             int iconY = minY + (height / 2) - (ICON_DELETE_SIZE / 2);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ICON_DELETE, iconX, iconY, ICON_DELETE_SIZE, ICON_DELETE_SIZE, DELETE_ICON_TINT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ICON_DELETE, iconX, iconY, ICON_DELETE_SIZE, ICON_DELETE_SIZE, DELETE_ICON_TINT);
 
-            if (scrollable.isMouseOver(mouseX, mouseY)) {
-                graphics.setTooltipForNextFrame(MSG_DROP_TO_DELETE, mouseX, mouseY);
+            if (scrollable.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+                graphics.setTooltipForNextFrame(MSG_DROP_TO_DELETE, graphics.mouseX(), graphics.mouseY());
             }
         }
     }
@@ -180,12 +180,12 @@ public final class PartsList extends ToolPaneTabWidget implements MultiModeTab<P
 
     @Override
     public void updateWidgetVisibility(boolean active) {
-        modeBtnGates.visible = active;
-        modeBtnLibrary.visible = active;
+        modeBtnGates.setVisible(active);
+        modeBtnLibrary.setVisible(active);
 
         boolean isModeLibrary = active && mode == Mode.LIBRARY;
         if (isModeLibrary != wasModeLibrary) {
-            filterButtons.forEach(btn -> btn.visible = isModeLibrary);
+            filterButtons.forEach(btn -> btn.setVisible(isModeLibrary));
             wasModeLibrary = isModeLibrary;
         }
     }

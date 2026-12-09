@@ -1,7 +1,6 @@
 package io.github.xfacthd.microredstone.client.screen.widgets;
 
 import io.github.xfacthd.microredstone.client.screen.widgets.menu.ContextMenuProvider;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public abstract class ScrollableWidget {
@@ -20,7 +19,7 @@ public abstract class ScrollableWidget {
         }
 
         int offset = (int) (yDiff * SCROLL_SPEED);
-        scrollOffset = Mth.clamp(scrollOffset + offset, 0, entriesHeight - innerHeight);
+        scrollOffset = Math.clamp(scrollOffset + offset, 0, entriesHeight - innerHeight);
     }
 
     public final void dragScrollBar(double mouseY) {
@@ -33,7 +32,7 @@ public abstract class ScrollableWidget {
 
         int maxOffset = entriesHeight - innerHeight;
         double offset = (mouseY - getInnerY() - (SCROLLER_HANDLE_HEIGHT / 2F)) / (innerHeight - SCROLLER_HANDLE_HEIGHT);
-        scrollOffset = (int) Mth.clamp(offset * maxOffset, 0, maxOffset);
+        scrollOffset = (int) Math.clamp(offset * maxOffset, 0, maxOffset);
     }
 
     public final int getScrollOffset() {

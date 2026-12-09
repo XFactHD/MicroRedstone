@@ -4,6 +4,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 
 import java.util.Collection;
@@ -39,7 +40,7 @@ public abstract class SimpleTransientContainerWidget extends AbstractContainerEv
     }
 
     @Override
-    public final NarrationPriority narrationPriority() {
+    public final NarrationPriority narrationPriority(NarrationTrigger trigger) {
         return NarrationPriority.NONE;
     }
 

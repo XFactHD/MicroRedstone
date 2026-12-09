@@ -10,10 +10,9 @@ import io.github.xfacthd.microredstone.client.util.ArrowKey;
 import io.github.xfacthd.microredstone.common.circuit.node.NodePos;
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -40,19 +39,19 @@ public abstract class AbstractCircuitCanvas implements Renderable {
     protected float canvasScale = 1F; // TODO: implement zoom support
 
     @Override
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public final void extractRenderState(GuiGraphicsExtractor graphics) {
         graphics.enableScissor(x, y, x + width, y + height);
         {
             int canvasX = x - (int) canvasOffX;
             int canvasY = y - (int) canvasOffY;
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BLUEPRINT, canvasX, canvasY, WIDTH, HEIGHT);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BLUEPRINT, canvasX, canvasY, WIDTH, HEIGHT);
 
             List<PartRenderState> parts = new ArrayList<>();
             List<WireRenderState> wires = new ArrayList<>();
             List<LampRenderState> lamps = new ArrayList<>();
 
-            collectCanvasContent(canvasX, canvasY, parts, wires, lamps, mouseX, mouseY);
+            collectCanvasContent(graphics, canvasX, canvasY, parts, wires, lamps);
 
             if (!parts.isEmpty() || !wires.isEmpty() || !lamps.isEmpty()) {
                 graphics.submitGuiElementRenderState(CircuitCanvasContentRenderState.create(
@@ -60,28 +59,27 @@ public abstract class AbstractCircuitCanvas implements Renderable {
                 ));
             }
 
-            extractCanvasOverlays(graphics, canvasX, canvasY, mouseX, mouseY);
+            extractCanvasOverlays(graphics, canvasX, canvasY);
         }
         graphics.disableScissor();
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, CircuitWorkbenchScreen.WINDOW_FRAME, x, y, width, height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, CircuitWorkbenchScreen.WINDOW_FRAME, x, y, width, height);
 
-        extractAdditionalContent(graphics, mouseX, mouseY);
+        extractAdditionalContent(graphics);
     }
 
     protected abstract void collectCanvasContent(
+            GuiGraphicsExtractor graphics,
             int canvasX,
             int canvasY,
             List<PartRenderState> parts,
             List<WireRenderState> wires,
-            List<LampRenderState> lamps,
-            int mouseX,
-            int mouseY
+            List<LampRenderState> lamps
     );
 
-    protected void extractCanvasOverlays(GuiGraphicsExtractor graphics, int canvasX, int canvasY, int mouseX, int mouseY) { }
+    protected void extractCanvasOverlays(GuiGraphicsExtractor graphics, int canvasX, int canvasY) { }
 
-    protected void extractAdditionalContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY) { }
+    protected void extractAdditionalContent(GuiGraphicsExtractor graphics) { }
 
     public abstract void computeWindowSize(int width, int height);
 
@@ -100,8 +98,8 @@ public abstract class AbstractCircuitCanvas implements Renderable {
     }
 
     public final void drag(float xDiff, float yDiff) {
-        canvasOffX = Mth.clamp(canvasOffX + xDiff, 0, WIDTH - width);
-        canvasOffY = Mth.clamp(canvasOffY + yDiff, 0, HEIGHT - height);
+        canvasOffX = Math.clamp(canvasOffX + xDiff, 0, WIDTH - width);
+        canvasOffY = Math.clamp(canvasOffY + yDiff, 0, HEIGHT - height);
     }
 
     public boolean isMouseOver(double mouseX, double mouseY) {

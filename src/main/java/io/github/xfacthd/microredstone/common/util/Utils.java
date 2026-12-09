@@ -13,7 +13,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.network.ConfigurationTask;
 import net.minecraft.server.players.ProfileResolver;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -72,10 +71,6 @@ public final class Utils {
 
     public static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> payloadType(String path) {
         return new CustomPacketPayload.Type<>(Utils.id(path));
-    }
-
-    public static ConfigurationTask.Type configTaskType(String path) {
-        return new ConfigurationTask.Type(Utils.id(path));
     }
 
     public static <T> ResourceKey<T> getKeyOrThrow(Holder<T> holder) {

@@ -29,16 +29,16 @@ public class ValidatingEditBox extends EditBox {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        super.extractWidgetRenderState(graphics);
 
         boolean focusedNonEmpty = isFocused() && !getValue().isEmpty();
         if ((focusedNonEmpty || wasFocusedNonEmpty) && !isInputValid()) {
             graphics.outline(getX(), getY(), getWidth(), getHeight(), 0xFFFF0000);
 
             Component tooltip;
-            if (isMouseOver(mouseX, mouseY) && (tooltip = validator.getInvalidValueTooltip()) != null) {
-                graphics.setTooltipForNextFrame(tooltip, mouseX, mouseY);
+            if (isMouseOver(graphics.mouseX(), graphics.mouseY()) && (tooltip = validator.getInvalidValueTooltip()) != null) {
+                graphics.setTooltipForNextFrame(tooltip, graphics.mouseX(), graphics.mouseY());
             }
         }
         wasFocusedNonEmpty |= focusedNonEmpty;

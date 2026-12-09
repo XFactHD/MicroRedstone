@@ -8,7 +8,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 
 public final class DeferredDataComponentType<T> extends DeferredHolder<DataComponentType<?>, DataComponentType<T>> {
     private DeferredDataComponentType(ResourceKey<DataComponentType<?>> key) {
-        super(key);
+        super(Registries.DATA_COMPONENT_TYPE, key);
     }
 
     public static <T> DeferredDataComponentType<T> createDataComponent(Identifier name) {

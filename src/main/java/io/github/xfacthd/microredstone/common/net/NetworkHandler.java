@@ -8,8 +8,6 @@ import io.github.xfacthd.microredstone.common.net.payload.clientbound.Clientboun
 import io.github.xfacthd.microredstone.common.net.payload.clientbound.ClientboundWorkbenchWriteCircuitResultPayload;
 import io.github.xfacthd.microredstone.common.net.payload.serverbound.ServerboundModifyCircuitLibraryPayload;
 import io.github.xfacthd.microredstone.common.net.payload.serverbound.ServerboundWorkbenchWriteCircuitPayload;
-import io.github.xfacthd.microredstone.common.net.task.SyncCircuitLibraryTask;
-import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
 public final class NetworkHandler {
@@ -17,7 +15,7 @@ public final class NetworkHandler {
 
     public static void onRegisterPayloadHandlers(RegisterPayloadHandlersEvent event) {
         event.registrar(VERSION)
-                .configurationToClient(
+                .playToClient(
                         ClientboundCircuitLibraryPayload.TYPE,
                         ClientboundCircuitLibraryPayload.STREAM_CODEC
                 )
@@ -51,10 +49,6 @@ public final class NetworkHandler {
                         ServerboundWorkbenchWriteCircuitPayload.STREAM_CODEC,
                         ServerboundWorkbenchWriteCircuitPayload::handle
                 );
-    }
-
-    public static void onRegisterConfigTasks(RegisterConfigurationTasksEvent event) {
-        event.register(new SyncCircuitLibraryTask(event.getListener()));
     }
 
     private NetworkHandler() { }

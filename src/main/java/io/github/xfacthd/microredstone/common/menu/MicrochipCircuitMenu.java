@@ -10,7 +10,6 @@ import io.github.xfacthd.microredstone.common.circuit.node.special.CompoundCircu
 import io.github.xfacthd.microredstone.common.net.payload.clientbound.ClientboundMicrochipChangeCircuitPayload;
 import io.github.xfacthd.microredstone.common.net.payload.clientbound.ClientboundMicrochipUpdateWireStatesPayload;
 import io.github.xfacthd.microredstone.common.util.Utils;
-import io.netty.buffer.ByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -28,7 +27,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public final class MicrochipCircuitMenu extends AbstractContainerMenu implements WireStateListener {
-    public static final StreamCodec<ByteBuf, Optional<CompoundCircuitNode>> ROOT_NODE_CODEC = ByteBufCodecs.optional(CompoundCircuitNode.STREAM_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, Optional<CompoundCircuitNode>> ROOT_NODE_CODEC = ByteBufCodecs.optional(CompoundCircuitNode.STREAM_CODEC);
 
     @Nullable
     private final MicrochipBlockEntity blockEntity;
@@ -79,7 +78,7 @@ public final class MicrochipCircuitMenu extends AbstractContainerMenu implements
         }
     }
 
-    public void encodeInitialCircuit(ByteBuf buffer) {
+    public void encodeInitialCircuit(RegistryFriendlyByteBuf buffer) {
         ClientboundMicrochipChangeCircuitPayload.STREAM_CODEC.encode(buffer, buildCircuitUpdate(lastCircuit));
     }
 

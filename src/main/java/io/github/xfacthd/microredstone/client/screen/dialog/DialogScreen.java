@@ -2,10 +2,10 @@ package io.github.xfacthd.microredstone.client.screen.dialog;
 
 import io.github.xfacthd.microredstone.common.util.Utils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -102,18 +102,18 @@ public sealed class DialogScreen extends Screen permits PropertiesDialogScreen, 
     protected void finalizeContent() { }
 
     @Override
-    public final void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public final void extractBackground(GuiGraphicsExtractor graphics) {
         extractMenuBackground(graphics);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, leftPos, topPos, imageWidth, imageHeight);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, type.icon, leftPos + PADDING, topPos + PADDING, ICON_SIZE, ICON_SIZE);
+        graphics.blitSprite(GuiPipeline.TEXTURED, type.icon, leftPos + PADDING, topPos + PADDING, ICON_SIZE, ICON_SIZE);
         graphics.text(font, title, leftPos + TITLE_X, topPos + TITLE_Y, 0xFF404040, false);
 
         int contentX = leftPos + PADDING;
-        extractContent(graphics, contentX, mouseX, mouseY, partialTick);
+        extractContent(graphics, contentX);
     }
 
-    protected int extractContent(GuiGraphicsExtractor graphics, int contentX, int mouseX, int mouseY, float partialTick) {
+    protected int extractContent(GuiGraphicsExtractor graphics, int contentX) {
         int contentY = topPos + CONTENT_Y;
         for (List<FormattedCharSequence> block : textBlocks) {
             for (FormattedCharSequence line : block) {

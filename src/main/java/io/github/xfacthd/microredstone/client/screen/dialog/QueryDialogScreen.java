@@ -86,8 +86,8 @@ final class QueryDialogScreen extends DialogScreen {
     }
 
     @Override
-    protected int extractContent(GuiGraphicsExtractor graphics, int contentX, int mouseX, int mouseY, float partialTick) {
-        int contentY = super.extractContent(graphics, contentX, mouseX, mouseY, partialTick);
+    protected int extractContent(GuiGraphicsExtractor graphics, int contentX) {
+        int contentY = super.extractContent(graphics, contentX);
         for (BuiltQueryWidget widget : builtQueryWidgets) {
             graphics.text(font, widget.label(), contentX, widget.labelY(), 0xFF404040, false);
         }
