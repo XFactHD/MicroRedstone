@@ -1,6 +1,5 @@
 package io.github.xfacthd.microredstone.common.datagen.providers;
 
-import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.common.MRContent;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -15,7 +14,7 @@ import java.util.stream.Stream;
 
 public final class MRItemModelProvider extends ModelProvider {
     public MRItemModelProvider(PackOutput output) {
-        super(output, MicroRedstone.MOD_ID);
+        super(output);
     }
 
     @Override

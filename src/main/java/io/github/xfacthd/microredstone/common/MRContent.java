@@ -72,8 +72,8 @@ public final class MRContent {
     private static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MicroRedstone.MOD_ID);
     private static final DeferredBlockEntityRegister BLOCK_ENTITIES = DeferredBlockEntityRegister.create(MicroRedstone.MOD_ID);
     private static final DeferredMenuTypeRegister MENU_TYPES = DeferredMenuTypeRegister.create(MicroRedstone.MOD_ID);
-    private static final DeferredRegister<CircuitNodeType<?>> CIRCUIT_NODES = DeferredRegister.create(MRRegistries.CIRCUIT_NODE_TYPES, MicroRedstone.MOD_ID);
-    private static final DeferredRegister<ProtoNodeType<?>> PROTO_NODES = DeferredRegister.create(MRRegistries.PROTO_NODE_TYPES, MicroRedstone.MOD_ID);
+    private static final DeferredRegister<CircuitNodeType<?>> CIRCUIT_NODES = DeferredRegister.create(MRRegistries.CIRCUIT_NODE_TYPES.key(), MicroRedstone.MOD_ID);
+    private static final DeferredRegister<ProtoNodeType<?>> PROTO_NODES = DeferredRegister.create(MRRegistries.PROTO_NODE_TYPES.key(), MicroRedstone.MOD_ID);
     // endregion
 
     // region Blocks

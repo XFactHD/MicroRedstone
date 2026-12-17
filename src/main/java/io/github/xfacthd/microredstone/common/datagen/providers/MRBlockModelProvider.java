@@ -1,7 +1,6 @@
 package io.github.xfacthd.microredstone.common.datagen.providers;
 
 import com.mojang.math.Quadrant;
-import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.client.model.UnbakedMicrochipModel;
 import io.github.xfacthd.microredstone.client.model.UnbakedMicrochipModelBuilder;
 import io.github.xfacthd.microredstone.common.MRContent;
@@ -36,7 +35,7 @@ public final class MRBlockModelProvider extends ModelProvider {
     private static final Quadrant[] QUADRANTS = Quadrant.values();
 
     public MRBlockModelProvider(PackOutput output) {
-        super(output, MicroRedstone.MOD_ID);
+        super(output);
     }
 
     @Override

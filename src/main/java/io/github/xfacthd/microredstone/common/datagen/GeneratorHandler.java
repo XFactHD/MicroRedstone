@@ -23,9 +23,9 @@ public final class GeneratorHandler {
     }
 
     private static void onGatherData(GatherDataEvent.Client event) {
-        event.createProvider(MRBlockModelProvider::new);
-        event.createProvider(MRItemModelProvider::new);
-        event.createProvider(MRSpriteSourceProvider::new);
-        event.createProvider(MRLanguageProvider::new);
+        event.addProvider(MRBlockModelProvider::new);
+        event.addProvider(MRItemModelProvider::new);
+        event.addProvider(MRSpriteSourceProvider::new);
+        event.addProvider(MRLanguageProvider::new);
     }
 }

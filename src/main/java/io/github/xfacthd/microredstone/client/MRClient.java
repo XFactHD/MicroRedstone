@@ -20,14 +20,14 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod(value = MicroRedstone.MOD_ID, dist = Dist.CLIENT)
 public final class MRClient {
-    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(MicroRedstone.MOD_ID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(MicroRedstone.MOD_ID);
     private static final DeferredRegister<MapCodec<? extends SpriteSource>> SPRITE_SOURCES = register(ClientRegistries.SPRITE_SOURCE_TYPE);
     private static final DeferredRegister<MapCodec<? extends CustomUnbakedBlockStateModel>> BLOCK_STATE_MODELS = register(NeoForgeClientRegistries.Keys.BLOCK_STATE_MODEL_TYPE);
 

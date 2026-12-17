@@ -1,6 +1,5 @@
 package io.github.xfacthd.microredstone.common.datagen.providers;
 
-import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.client.screen.workbench.element.CircuitCanvasContentRenderState;
 import io.github.xfacthd.microredstone.client.texture.AreaMaskSource;
 import io.github.xfacthd.microredstone.client.texture.PortOverlaySource;
@@ -25,7 +24,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class MRSpriteSourceProvider extends SpriteSourceProvider {
     public MRSpriteSourceProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, MicroRedstone.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

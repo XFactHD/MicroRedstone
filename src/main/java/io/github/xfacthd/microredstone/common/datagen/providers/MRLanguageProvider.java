@@ -1,6 +1,5 @@
 package io.github.xfacthd.microredstone.common.datagen.providers;
 
-import io.github.xfacthd.microredstone.MicroRedstone;
 import io.github.xfacthd.microredstone.client.data.LocalCircuitStorage;
 import io.github.xfacthd.microredstone.client.screen.dialog.DialogScreen;
 import io.github.xfacthd.microredstone.client.screen.filebrowser.FileBrowserScreen;
@@ -42,7 +41,7 @@ import org.jspecify.annotations.Nullable;
 
 public final class MRLanguageProvider extends LanguageProvider {
     public MRLanguageProvider(PackOutput output) {
-        super(output, MicroRedstone.MOD_ID, "en_us");
+        super(output, "en_us");
     }
 
     @Override
